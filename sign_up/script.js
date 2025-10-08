@@ -1,4 +1,4 @@
-// Create particles
+
 function createParticles() {
     const particlesContainer = document.getElementById('particles');
     for (let i = 0; i < 40; i++) {
@@ -11,7 +11,7 @@ function createParticles() {
     }
 }
 
-// Password toggle for both password fields
+
 document.getElementById('togglePassword').addEventListener('click', function() {
     const passwordInput = document.getElementById('password');
     const icon = this;
@@ -40,7 +40,7 @@ document.getElementById('toggleConfirmPassword').addEventListener('click', funct
     }
 });
 
-// Form validation and submit
+// Form 
 document.getElementById('signupForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const username = document.getElementById('username').value.trim();

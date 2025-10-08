@@ -102,7 +102,7 @@ body {
     backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 20px;
-    padding: 30px 40px 40px 40px; /* Reduced top padding to move form up */
+    padding: 30px 40px 40px 40px;
     width: 100%;
     max-width: 400px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
@@ -132,10 +132,10 @@ body {
 .input-group input {
     width: 100%;
     padding: 15px 45px 15px 15px;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.05) !important;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 10px;
-    color: var(--text);
+    color: var(--text) !important;
     font-size: 1rem;
     transition: var(--transition);
 }
@@ -146,8 +146,29 @@ body {
 
 .input-group input:focus {
     outline: none;
+    background: rgba(255, 255, 255, 0.05) !important;
     border-color: var(--accent1);
     box-shadow: 0 0 10px rgba(220, 20, 60, 0.3);
+}
+
+/* Fix cho Chrome */
+.input-group input:-webkit-autofill,
+.input-group input:-webkit-autofill:hover,
+.input-group input:-webkit-autofill:focus,
+.input-group input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 50px rgba(255, 255, 255, 0.05) inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff !important;
+    transition: background-color 5000s ease-in-out 0s;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Fix cho Firefox */
+.input-group input:-moz-autofill,
+.input-group input:-moz-autofill-preview {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #ffffff !important;
+    filter: none !important;
 }
 
 .input-group i {
